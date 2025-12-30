@@ -42,7 +42,7 @@ benchmark: build-release
 
 tidy:
     echo "formatting..."
-    find src include test -type f \( -name '*.cpp' -o -name '*.hpp' \) \
+    find include test bench -type f \( -name '*.cpp' -o -name '*.hpp' \) \
         -exec clang-format -i {} +
 
     conan install . -s build_type=Debug --build=missing --output-folder=.
@@ -50,7 +50,7 @@ tidy:
 
     echo "analyzing..."
     clang-tidy \
-        $(find src include test -type f -name '*.cpp') \
+        $(find include test bench -type f -name '*.cpp') \
         -p {{debug_dir}}
 
 debug-test: build
